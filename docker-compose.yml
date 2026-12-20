@@ -1,0 +1,23 @@
+services:
+  reelcraft-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: reelcraft-studio:1.0.0
+    container_name: reelcraft-studio
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      HOST: 0.0.0.0
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
